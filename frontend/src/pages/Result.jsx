@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useParams, useLocation, Link } from 'react-router-dom';
 import { getValidation } from '../api';
-import { ArrowLeft, TrendingUp, Swords, Cog, Rocket } from 'lucide-react';
+import { ArrowLeft, Printer } from 'lucide-react';
+import './result.css';
 
 function ScoreRing({ score }) {
   const color = score >= 8 ? '#43e97b' : score >= 6 ? '#6c63ff' : score >= 4 ? '#f7b731' : '#ff6584';
@@ -116,7 +117,7 @@ export default function Result() {
   const strategy = data.strategy;
 
   return (
-    <main style={{ paddingTop: 64, minHeight: '100vh', padding: '80px 2rem 4rem' }}>
+    <main className="validation-report" style={{ paddingTop: 64, minHeight: '100vh', padding: '80px 2rem 4rem' }}>
       <div style={{ maxWidth: 900, margin: '0 auto' }}>
         <Link to="/validate" style={{
           display: 'inline-flex', alignItems: 'center', gap: '0.4rem',
@@ -125,6 +126,8 @@ export default function Result() {
         }}>
           <ArrowLeft size={16} /> Validate another idea
         </Link>
+
+        <button className="report-print" type="button" onClick={() => window.print()}><Printer size={16} /> Print or save PDF</button>
 
         {/* Header */}
         <div style={{
@@ -163,14 +166,14 @@ export default function Result() {
         </div>
 
         {/* Agent Cards */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(380px, 1fr))', gap: '1.5rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 380px), 1fr))', gap: '1.5rem' }}>
           <AgentCard icon="🔍" title="Market Research" data={market} scoreKey="score" />
           <AgentCard icon="⚔️" title="Competition Analysis" data={competition} scoreKey="score" />
           <AgentCard icon="⚙️" title="Feasibility Analysis" data={feasibility} scoreKey="score" />
           <AgentCard icon="🚀" title="Go-to-Market Strategy" data={strategy} scoreKey="score" />
         </div>
 
-        <div style={{ textAlign: 'center', marginTop: '3rem' }}>
+        <div className="report-footer" style={{ textAlign: 'center', marginTop: '3rem' }}>
           <Link to="/validate" style={{
             padding: '0.9rem 2rem', borderRadius: 12,
             background: 'linear-gradient(135deg, var(--accent), #8b5cf6)',
