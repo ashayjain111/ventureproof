@@ -1,0 +1,14 @@
+.report-print { display: inline-flex; gap: .45rem; align-items: center; margin: 0 0 1rem 1rem; padding: .65rem .85rem; border: 1px solid var(--border); border-radius: .7rem; background: var(--surface); color: var(--text); cursor: pointer; }
+.validation-report { overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: no-preference) {
+  .validation-report > div { animation: report-enter .35s ease-out both; }
+  @keyframes report-enter { from { opacity: 0; transform: translateY(.5rem); } }
+}
+@media print {
+  body { background: white !important; }
+  body * { color: black !important; box-shadow: none !important; }
+  nav, .validation-report a, .report-print, .report-footer { display: none !important; }
+  .validation-report { padding: 0 !important; min-height: 0 !important; }
+  .validation-report div { background: transparent !important; animation: none !important; }
+  .validation-report h3 { break-after: avoid; }
+}
