@@ -1,5 +1,13 @@
 # VentureProof 🚀
 
+A startup idea validator that combines four AI analyses into a scorecard and a printable report.
+
+**[Open the Vercel site](https://ventureproof-s24e.vercel.app)**
+
+## Deployment and demo
+
+The [Vercel API health endpoint](https://ventureproof-one.vercel.app/api/health) responds. The configured database host is unreachable, so saved history and validation persistence are unavailable.
+
 An AI-powered startup idea validator using a **swarm of 4 specialized AI agents** running in parallel. Built with React + Node/Express + PostgreSQL (Supabase) + Groq (Llama 3.3 70B).
 
 ## Features
